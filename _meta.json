@@ -1,7 +1,7 @@
 {
   "name": "feishu-multi-agent",
-  "version": "3.0.0",
-  "description": "多 Agent 飞书机器人系统 - 配置飞书机器人名称、应用凭证、大模型名称，自动匹配技能",
+  "version": "3.0.1",
+  "description": "多 Agent 飞书机器人系统 - 加入第二大脑笔记虾，支持 7 种 Agent 类型",
   "author": "OpenClaw 来合火",
   "license": "MIT"
 }

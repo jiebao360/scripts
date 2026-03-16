@@ -1,8 +1,8 @@
-# 🤖 多 Agent 飞书机器人系统
+# 🤖 多 Agent 飞书机器人系统 v3.0.1
 
-> 配置飞书机器人名称、应用凭证（App ID、App Secret）、大模型名称，自动匹配技能，创建多 Agent 系统。支持跨平台自动安装（macOS/Linux/Windows）
+> 配置飞书机器人名称、应用凭证（App ID、App Secret）、大模型名称，自动匹配技能，创建多 Agent 系统。加入第二大脑笔记虾，支持 7 种 Agent 类型。支持跨平台自动安装（macOS/Linux/Windows）
 
-**版本**：v3.0.0  
+**版本**：v3.0.1（优化版）  
 **作者**：OpenClaw 来合火  
 **创建时间**：2026-03-17  
 **GitHub**：https://github.com/jiebao360/feishu-multi-agent  
@@ -12,7 +12,7 @@
 
 ## 📦 技能介绍
 
-这个技能帮助你快速配置飞书机器人和多 Agent 系统，支持自定义机器人名称、应用凭证、大模型名称，自动匹配技能，跨平台自动安装。
+这个技能帮助你快速配置飞书机器人和多 Agent 系统，支持自定义机器人名称、应用凭证、大模型名称，自动匹配 7 种 Agent 类型（含第二大脑笔记虾），跨平台自动安装。
 
 ### 核心能力
 
@@ -20,16 +20,17 @@
 - ✅ 配置应用凭证（App ID、App Secret）
 - ✅ 配置大模型名称（可指定或自动配置）
 - ✅ 自动匹配技能（根据机器人名称）
+- ✅ 支持 7 种 Agent 类型（含第二大脑笔记虾）
 - ✅ 创建对应名称的机器人
-- ✅ 支持 6 种 Agent 类型
 - ✅ 生成本地 md 文档
 - ✅ 生成飞书文档
 - ✅ 一键自动安装（跨平台）
 
-### 支持的 Agent 类型
+### 7 个 Agent 类型
 
 | Agent | 职责 | 默认模型 | 推荐技能 |
 |-------|------|----------|----------|
+| **Note** | 第二大脑笔记虾（知识管理、素材提供） | doubao-pro | web-search, file-reading, knowledge-management |
 | **Main** | 主助理 | doubao | elite-longterm-memory, content-collector |
 | **Dev** | 开发助手 | doubao-pro | code-analyzer, debug-helper |
 | **Content** | 内容创作 | doubao | article-writer, ai-daily-news |
@@ -140,14 +141,13 @@ openclaw status
 ```
 配置飞书机器人
 
-机器人名称：内容创作
+机器人名称：多 Agent 助手
 飞书应用凭证：
 - App ID: cli_xxx
 - App Secret: xxx
 大模型名称：doubao（可以指定已经配置好的模型，也可以为空自动配置默认大模型）
 
-创建以下对应名称的机器人：
-- Content Agent（内容创作）
+创建对应 agent：Main Agent（主助理）
 如果为空，自动匹配为机器人名称的技能
 ```
 
@@ -171,8 +171,8 @@ bash scripts/configure-bot.sh
 ### 步骤 1：配置机器人名称
 
 ```
-请输入机器人名称（默认：多 Agent 助手）：内容创作
-✅ 机器人名称：内容创作
+请输入飞书机器人名称（默认：多 Agent 助手）：多 Agent 助手
+✅ 机器人名称：多 Agent 助手
 ```
 
 ### 步骤 2：配置飞书应用凭证
@@ -196,17 +196,18 @@ App Secret（必填）：xxx
 
 ```
 请选择要创建的 Agent（输入序号，多个用逗号分隔）：
-  [1] Main - 主助理
-  [2] Dev - 开发助手
-  [3] Content - 内容创作
-  [4] Ops - 运维监控
-  [5] Law - 法务合规
-  [6] Finance - 财务分析
-  [0] 自动匹配（根据机器人名称自动匹配）
+  [1] Note - 第二大脑笔记虾（知识管理、素材提供）
+  [2] Main - 主助理（日常对话、任务协调）
+  [3] Dev - 开发助手（代码编写、Debug）
+  [4] Content - 内容创作（文章、报告、文案）
+  [5] Ops - 运维监控（服务器监控、日志分析）
+  [6] Law - 法务合规（合同审核、法律咨询）
+  [7] Finance - 财务分析（财务报表、数据分析）
+  [0] 全部创建（7 个 Agent）
 
 选择（直接回车自动匹配）：
 🤖 自动匹配 Agent...
-✅ 自动匹配：Content Agent（内容创作）
+✅ 自动匹配：第二大脑笔记虾 + Main Agent（主助理）
 ```
 
 ### 步骤 5：自动生成
@@ -224,13 +225,16 @@ App Secret（必填）：xxx
 
 | 机器人名称包含 | 自动匹配 Agent |
 |---------------|---------------|
-| 内容、创作、Content | Content Agent（内容创作） |
-| 开发、Dev、技术 | Dev Agent（开发助手） |
-| 运维、Ops、监控 | Ops Agent（运维监控） |
-| 法务、Law、合规 | Law Agent（法务合规） |
-| 财务、Finance、分析 | Finance Agent（财务分析） |
-| 助理、Main、主 | Main Agent（主助理） |
-| 其他 | 默认 Content Agent（内容创作） |
+| 内容、创作、Content | Note + Content（笔记虾 + 内容创作） |
+| 开发、Dev、技术 | Note + Dev（笔记虾 + 开发助手） |
+| 运维、Ops、监控 | Note + Ops（笔记虾 + 运维监控） |
+| 法务、Law、合规 | Note + Law（笔记虾 + 法务合规） |
+| 财务、Finance、分析 | Note + Finance（笔记虾 + 财务分析） |
+| 助理、Main、主 | Note + Main（笔记虾 + 主助理） |
+| 多 Agent、全能、全部 | 全部 7 个 Agent |
+| 其他 | Note + Main（默认：笔记虾 + 主助理） |
+
+**重要**：自动匹配时都会包含第二大脑笔记虾，确保知识管理能力。
 
 ---
 
@@ -242,55 +246,32 @@ App Secret（必填）：xxx
 
 ```json
 {
-  "robot_name": "内容创作",
+  "robot_name": "多 Agent 助手",
   "app_id": "cli_xxx",
   "app_secret": "xxx",
   "model": "doubao",
-  "created_at": "2026-03-17T01:30:00+08:00",
+  "created_at": "2026-03-17T03:00:00+08:00",
   "agents": [
     {
-      "name": "内容创作 - Content Agent",
-      "role": "文章写作、报告生成、营销文案",
-      "model": "doubao",
+      "name": "多 Agent 助手 - Note",
+      "role": "知识管理、素材提供、全网搜索、文件读取",
+      "model": "doubao-pro",
       "thinking": "on",
-      "feishu": {
-        "appId": "cli_xxx",
-        "appSecret": "xxx"
-      },
-      "skills": ["article-writer", "ai-daily-news"],
-      "keywords": "写文章、报告、文案、内容、创作"
+      "skills": ["web-search", "file-reading", "knowledge-management", "content-curation", "material-supply"]
+    },
+    {
+      "name": "多 Agent 助手 - Main",
+      "role": "日常对话、日程管理、任务协调",
+      "model": "doubao",
+      "thinking": "off",
+      "skills": ["elite-longterm-memory", "content-collector"]
     }
   ],
   "routing": {
     "enabled": true,
-    "default": "content"
+    "default": "note"
   }
 }
-```
-
-### 本地文档（Markdown）
-
-位置：`~/.openclaw/workspace-main/bot-configs/bot-setup_TIMESTAMP.md`
-
-```markdown
-# 🤖 飞书机器人配置文档
-
-## 📋 基本信息
-
-| 配置项 | 值 |
-|--------|-----|
-| **机器人名称** | 内容创作 |
-| **飞书 App ID** | cli_xxx |
-| **大模型** | doubao |
-| **Agent 数量** | 1 |
-
-## 🤖 已创建的 Agent
-
-### 1. 内容创作 - Content Agent
-
-- **职责**：文章写作、报告生成
-- **模型**：doubao
-- **技能**：article-writer, ai-daily-news
 ```
 
 ---
@@ -305,45 +286,13 @@ feishu-multi-agent/
 ├── install.sh                  # macOS/Linux 安装脚本
 ├── install.bat                 # Windows 安装脚本
 ├── scripts/
+│   ├── auto-create-and-push.sh # 自动创建 GitHub 仓库脚本
 │   ├── configure-bot.sh        # 配置脚本
-│   ├── generate-md-doc.sh      # MD 文档生成脚本
-│   ├── generate-feishu-doc.sh  # 飞书文档生成脚本
-│   ├── match-skills.sh         # 技能匹配脚本
-│   └── test.sh                 # 测试脚本
+│   └── ...
 └── output/                     # 生成的文件（运行时创建）
     ├── bot-config_TIMESTAMP.json
     └── bot-setup_TIMESTAMP.md
 ```
-
----
-
-## 🐛 常见问题
-
-### Q1: 配置失败？
-
-**原因**：
-1. App ID 或 Secret 错误
-2. 飞书权限未开通
-3. 网络问题
-
-**解决方案**：
-1. 检查凭证是否正确
-2. 确认飞书权限已开通
-3. 检查网络连接
-
-### Q2: 自动匹配失败？
-
-**解决方案**：
-1. 检查机器人名称是否正确
-2. 手动选择 Agent
-3. 查看匹配规则
-
-### Q3: 大模型配置失败？
-
-**解决方案**：
-1. 检查模型名称是否正确
-2. 使用默认模型（doubao）
-3. 查看 OpenClaw 配置
 
 ---
 
@@ -360,24 +309,29 @@ feishu-multi-agent/
 
 ## 📝 更新日志
 
+### v3.0.1 (2026-03-17 优化版)
+
+- ✅ 加入第二大脑笔记虾技能
+- ✅ 优化自动匹配逻辑（根据机器人名称智能匹配）
+- ✅ 支持自定义机器人名称配置
+- ✅ 支持大模型名称配置（可指定或自动配置）
+- ✅ 自动匹配 7 个 Agent 类型
+- ✅ 跨平台自动安装
+- ✅ 自动检测 OpenClaw 路径
+
 ### v3.0.0 (2026-03-17 整合版)
 
 - ✅ 整合飞书机器人配置助手所有能力
 - ✅ 支持自定义机器人名称
-- ✅ 支持大模型名称配置（可指定或自动配置）
-- ✅ 自动匹配 Agent（根据机器人名称）
-- ✅ 创建对应名称的机器人
-- ✅ 跨平台自动安装（macOS/Linux/Windows）
-- ✅ 自动检测 OpenClaw 安装路径
-- ✅ 优化配置流程
-- ✅ 优化脚本交互
+- ✅ 支持大模型名称配置
+- ✅ 自动匹配 Agent
+- ✅ 跨平台自动安装
 
 ### v1.0.0 (2026-03-16)
 
 - ✅ 初始版本发布
 - ✅ 支持 6 个 Agent 角色
 - ✅ 自动路由系统
-- ✅ 多 Agent 协作流程
 
 ---
 
@@ -396,4 +350,4 @@ MIT License - 开源免费使用
 _一键配置飞书机器人，让 OpenClaw 拥有专业化分身！_ 🤖✨
 
 **最后更新**：2026-03-17  
-**版本**：v3.0.0
+**版本**：v3.0.1（优化版）

@@ -1,7 +1,7 @@
 #!/bin/bash
 
-# 🤖 多 Agent 飞书机器人系统 - 配置脚本（整合版）
-# 版本：v3.0.0
+# 🤖 多 Agent 飞书机器人系统 - 配置脚本（优化版）
+# 版本：v3.0.1
 # 作者：OpenClaw 来合火
 
 set -e
@@ -14,7 +14,7 @@ NC='\033[0m'
 
 echo "=========================================="
 echo "🤖 多 Agent 飞书机器人系统 - 配置"
-echo "版本：v3.0.0"
+echo "版本：v3.0.1（优化版）"
 echo "=========================================="
 echo ""
 
@@ -26,7 +26,7 @@ echo -e "${BLUE}📝 请输入配置信息：${NC}"
 echo ""
 
 # 步骤 1：配置机器人名称
-echo -e "${YELLOW}1️⃣ 配置机器人名称${NC}"
+echo -e "${YELLOW}1️⃣ 配置飞书机器人名称${NC}"
 read -r -p "机器人名称（默认：多 Agent 助手）：" ROBOT_NAME
 ROBOT_NAME=${ROBOT_NAME:-多 Agent 助手}
 echo "✅ 机器人名称：$ROBOT_NAME"
@@ -58,61 +58,74 @@ echo ""
 
 # 步骤 4：选择要创建的 Agent
 echo -e "${YELLOW}4️⃣ 选择要创建的 Agent${NC}"
-echo "提示：如果为空，自动匹配为机器人名称的技能"
+echo "提示：如果为空，自动匹配为机器人名称对应的技能"
 echo ""
 echo "请选择要创建的 Agent（输入序号，多个用逗号分隔）："
-echo "  [1] Main - 主助理"
-echo "  [2] Dev - 开发助手"
-echo "  [3] Content - 内容创作"
-echo "  [4] Ops - 运维监控"
-echo "  [5] Law - 法务合规"
-echo "  [6] Finance - 财务分析"
-echo "  [0] 自动匹配（根据机器人名称自动匹配）"
+echo "  [1] Note - 第二大脑笔记虾（知识管理、素材提供）"
+echo "  [2] Main - 主助理（日常对话、任务协调）"
+echo "  [3] Dev - 开发助手（代码编写、Debug）"
+echo "  [4] Content - 内容创作（文章、报告、文案）"
+echo "  [5] Ops - 运维监控（服务器监控、日志分析）"
+echo "  [6] Law - 法务合规（合同审核、法律咨询）"
+echo "  [7] Finance - 财务分析（财务报表、数据分析）"
+echo "  [0] 全部创建（7 个 Agent）"
 echo ""
 read -r -p "选择（直接回车自动匹配）：" AGENT_CHOICES
 
 # 自动匹配逻辑
-if [ -z "$AGENT_CHOICES" ] || [ "$AGENT_CHOICES" = "0" ]; then
+if [ -z "$AGENT_CHOICES" ]; then
     echo -e "${BLUE}🤖 自动匹配 Agent...${NC}"
     
+    # 根据机器人名称自动匹配（只匹配最相关的）
     case "$ROBOT_NAME" in
         *内容*|*创作*|*Content*)
-            AGENTS=("content")
-            echo "✅ 自动匹配：Content Agent（内容创作）"
+            AGENTS=("note" "content")
+            echo "✅ 自动匹配：第二大脑笔记虾 + Content Agent（内容创作）"
             ;;
         *开发*|*Dev*|*技术*)
-            AGENTS=("dev")
-            echo "✅ 自动匹配：Dev Agent（开发助手）"
+            AGENTS=("note" "dev")
+            echo "✅ 自动匹配：第二大脑笔记虾 + Dev Agent（开发助手）"
             ;;
         *运维*|*Ops*|*监控*)
-            AGENTS=("ops")
-            echo "✅ 自动匹配：Ops Agent（运维监控）"
+            AGENTS=("note" "ops")
+            echo "✅ 自动匹配：第二大脑笔记虾 + Ops Agent（运维监控）"
             ;;
         *法务*|*Law*|*合规*)
-            AGENTS=("law")
-            echo "✅ 自动匹配：Law Agent（法务合规）"
+            AGENTS=("note" "law")
+            echo "✅ 自动匹配：第二大脑笔记虾 + Law Agent（法务合规）"
             ;;
         *财务*|*Finance*|*分析*)
-            AGENTS=("finance")
-            echo "✅ 自动匹配：Finance Agent（财务分析）"
+            AGENTS=("note" "finance")
+            echo "✅ 自动匹配：第二大脑笔记虾 + Finance Agent（财务分析）"
             ;;
         *助理*|*Main*|*主*)
-            AGENTS=("main")
-            echo "✅ 自动匹配：Main Agent（主助理）"
+            AGENTS=("note" "main")
+            echo "✅ 自动匹配：第二大脑笔记虾 + Main Agent（主助理）"
+            ;;
+        *多 Agent*|*全能*|*全部*)
+            AGENTS=("note" "main" "dev" "content" "ops" "law" "finance")
+            echo "✅ 自动匹配：全部 7 个 Agent"
             ;;
         *)
-            AGENTS=("content")
-            echo "✅ 默认匹配：Content Agent（内容创作）"
+            # 默认创建笔记虾 + 主助理
+            AGENTS=("note" "main")
+            echo "✅ 默认匹配：第二大脑笔记虾 + Main Agent（主助理）"
             ;;
     esac
+elif [ "$AGENT_CHOICES" = "0" ]; then
+    echo -e "${BLUE}🤖 创建全部 Agent...${NC}"
+    AGENTS=("note" "main" "dev" "content" "ops" "law" "finance")
+    echo "✅ 全部创建：7 个 Agent"
 else
+    # 手动选择
     AGENTS=()
-    if [[ "$AGENT_CHOICES" =~ 1 ]]; then AGENTS+=("main"); fi
-    if [[ "$AGENT_CHOICES" =~ 2 ]]; then AGENTS+=("dev"); fi
-    if [[ "$AGENT_CHOICES" =~ 3 ]]; then AGENTS+=("content"); fi
-    if [[ "$AGENT_CHOICES" =~ 4 ]]; then AGENTS+=("ops"); fi
-    if [[ "$AGENT_CHOICES" =~ 5 ]]; then AGENTS+=("law"); fi
-    if [[ "$AGENT_CHOICES" =~ 6 ]]; then AGENTS+=("finance"); fi
+    if [[ "$AGENT_CHOICES" =~ 1 ]]; then AGENTS+=("note"); fi
+    if [[ "$AGENT_CHOICES" =~ 2 ]]; then AGENTS+=("main"); fi
+    if [[ "$AGENT_CHOICES" =~ 3 ]]; then AGENTS+=("dev"); fi
+    if [[ "$AGENT_CHOICES" =~ 4 ]]; then AGENTS+=("content"); fi
+    if [[ "$AGENT_CHOICES" =~ 5 ]]; then AGENTS+=("ops"); fi
+    if [[ "$AGENT_CHOICES" =~ 6 ]]; then AGENTS+=("law"); fi
+    if [[ "$AGENT_CHOICES" =~ 7 ]]; then AGENTS+=("finance"); fi
 fi
 
 echo ""
@@ -142,6 +155,13 @@ for agent in "${AGENTS[@]}"; do
     fi
     
     case $agent in
+        note)
+            ROLE="知识管理、素材提供、全网搜索、文件读取"
+            AGENT_MODEL="${MODEL_NAME}-pro"
+            THINKING="on"
+            SKILLS='["web-search", "file-reading", "knowledge-management", "content-curation", "material-supply"]'
+            KEYWORDS="笔记、整理、知识库、素材库、搜索、文件读取、内容提供"
+            ;;
         main)
             ROLE="日常对话、日程管理、任务协调"
             AGENT_MODEL="$MODEL_NAME"
@@ -186,7 +206,8 @@ for agent in "${AGENTS[@]}"; do
             ;;
     esac
     
-    AGENT_NAME="${ROBOT_NAME} - ${agent^} Agent"
+    # 使用机器人名称作为 Agent 名称前缀
+    AGENT_NAME="${ROBOT_NAME} - ${agent^}"
     
     cat >> "$CONFIG_FILE" << EOF
     {
@@ -209,7 +230,7 @@ cat >> "$CONFIG_FILE" << EOF
   ],
   "routing": {
     "enabled": true,
-    "default": "${AGENTS[0]:-main}"
+    "default": "${AGENTS[0]:-note}"
   }
 }
 EOF
@@ -247,6 +268,7 @@ EOF
 AGENT_NUM=1
 for agent in "${AGENTS[@]}"; do
     case $agent in
+        note) ROLE="知识管理、素材提供"; MODEL="${MODEL_NAME}-pro"; SKILLS="web-search, file-reading, knowledge-management" ;;
         main) ROLE="日常对话、日程管理"; MODEL="$MODEL_NAME"; SKILLS="elite-longterm-memory, content-collector" ;;
         dev) ROLE="代码编写、Debug"; MODEL="${MODEL_NAME}-pro"; SKILLS="code-analyzer, debug-helper" ;;
         content) ROLE="文章写作、报告生成"; MODEL="$MODEL_NAME"; SKILLS="article-writer, ai-daily-news" ;;
@@ -256,7 +278,7 @@ for agent in "${AGENTS[@]}"; do
     esac
     
     cat >> "$MD_FILE" << EOF
-### $AGENT_NUM. ${ROBOT_NAME} - ${agent^} Agent
+### $AGENT_NUM. ${ROBOT_NAME} - ${agent^}
 
 - **职责**：$ROLE
 - **模型**：$MODEL
@@ -306,7 +328,7 @@ openclaw gateway restart
 
 ---
 
-_配置完成！开始使用多 Agent 系统吧！_ 🦞🤖
+_配置完成！开始使用多 Agent 系统吧！_ 🤖✨
 EOF
 
 echo -e "${GREEN}✅ 本地文档已生成：$MD_FILE${NC}"
