@@ -1,0 +1,66 @@
+{
+  "name": "feishu-multi-agent",
+  "version": "1.0.0",
+  "description": "多 Agent 飞书机器人系统 - 一键安装 6 个专业化 Agent 分身",
+  "author": "OpenClaw 社区",
+  "license": "MIT",
+  "repository": "https://github.com/openclaw/feishu-multi-agent-skill",
+  "homepage": "https://docs.openclaw.ai",
+  "keywords": [
+    "multi-agent",
+    "feishu",
+    "openclaw",
+    "automation",
+    "enterprise"
+  ],
+  "requirements": {
+    "openclaw": ">=1.0.0",
+    "feishu_oauth": true,
+    "node": ">=18.0.0"
+  },
+  "permissions": [
+    "im:message",
+    "im:message:send_as_bot",
+    "docs:doc",
+    "docs:doc:create",
+    "bitable:app"
+  ],
+  "agents": {
+    "count": 6,
+    "roles": [
+      "main",
+      "dev",
+      "content",
+      "ops",
+      "law",
+      "finance"
+    ]
+  },
+  "features": [
+    "自动路由系统",
+    "关键词匹配",
+    "多 Agent 协作",
+    "企业级部署",
+    "配置模板"
+  ],
+  "install": {
+    "method": "git",
+    "url": "https://github.com/openclaw/feishu-multi-agent-skill.git",
+    "path": "~/.openclaw/workspace/skills/feishu-multi-agent",
+    "script": "install.sh",
+    "restart": true
+  },
+  "config": {
+    "routing": {
+      "enabled": true,
+      "default": "main",
+      "priority_system": "numeric"
+    },
+    "context_sharing": {
+      "enabled": true,
+      "storage": "file"
+    }
+  },
+  "created_at": "2026-03-16",
+  "updated_at": "2026-03-16"
+}

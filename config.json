@@ -1,0 +1,151 @@
+{
+  "gateway": {
+    "port": 8765,
+    "host": "0.0.0.0"
+  },
+  "agents": {
+    "main": {
+      "name": "主助理",
+      "role": "日常对话、日程管理、任务协调",
+      "description": "你的私人助理，处理日常事务",
+      "model": "doubao",
+      "thinking": "off",
+      "feishu": {
+        "appId": "cli_xxx",
+        "appSecret": "xxx",
+        "verificationToken": "xxx",
+        "encryptKey": "xxx"
+      },
+      "skills": [
+        "elite-longterm-memory",
+        "content-collector"
+      ]
+    },
+    "dev": {
+      "name": "开发助手",
+      "role": "代码编写、Debug、技术答疑",
+      "description": "你的编程助手，解决技术问题",
+      "model": "doubao-pro",
+      "thinking": "on",
+      "feishu": {
+        "appId": "cli_xxx",
+        "appSecret": "xxx"
+      },
+      "skills": [
+        "code-analyzer",
+        "debug-helper"
+      ]
+    },
+    "content": {
+      "name": "内容创作",
+      "role": "文章写作、报告生成、营销文案",
+      "description": "你的内容创作专家",
+      "model": "doubao",
+      "thinking": "on",
+      "feishu": {
+        "appId": "cli_xxx",
+        "appSecret": "xxx"
+      },
+      "skills": [
+        "article-writer",
+        "ai-daily-news"
+      ]
+    },
+    "ops": {
+      "name": "运维监控",
+      "role": "服务器监控、日志分析、告警通知",
+      "description": "你的系统运维专家",
+      "model": "doubao",
+      "thinking": "off",
+      "feishu": {
+        "appId": "cli_xxx",
+        "appSecret": "xxx"
+      },
+      "skills": [
+        "server-monitor",
+        "log-analyzer"
+      ]
+    },
+    "law": {
+      "name": "法务合规",
+      "role": "合同审核、法律咨询、风险提示",
+      "description": "你的法务顾问",
+      "model": "doubao-pro",
+      "thinking": "on",
+      "feishu": {
+        "appId": "cli_xxx",
+        "appSecret": "xxx"
+      },
+      "skills": [
+        "contract-reviewer",
+        "legal-advisor"
+      ]
+    },
+    "finance": {
+      "name": "财务分析",
+      "role": "财务报表、数据分析、预算规划",
+      "description": "你的财务分析师",
+      "model": "doubao-pro",
+      "thinking": "on",
+      "feishu": {
+        "appId": "cli_xxx",
+        "appSecret": "xxx"
+      },
+      "skills": [
+        "financial-analyzer",
+        "budget-planner"
+      ]
+    }
+  },
+  "routing": {
+    "enabled": true,
+    "default": "main",
+    "rules": [
+      {
+        "name": "开发相关",
+        "pattern": "代码 | 编程|debug| 开发 | 技术|api",
+        "agent": "dev",
+        "priority": 1
+      },
+      {
+        "name": "内容创作",
+        "pattern": "写文章 | 报告 | 文案 | 内容 | 创作 | 日报",
+        "agent": "content",
+        "priority": 2
+      },
+      {
+        "name": "运维相关",
+        "pattern": "服务器 | 监控 | 部署 | 运维 | 日志 | 告警",
+        "agent": "ops",
+        "priority": 3
+      },
+      {
+        "name": "法务相关",
+        "pattern": "合同 | 法律 | 合规 | 风险 | 审核 | 法务",
+        "agent": "law",
+        "priority": 4
+      },
+      {
+        "name": "财务相关",
+        "pattern": "财务 | 报表 | 数据 | 预算 | 分析 | 支出",
+        "agent": "finance",
+        "priority": 5
+      }
+    ]
+  },
+  "skills": {
+    "entries": {
+      "elite-longterm-memory": {
+        "enabled": true,
+        "config": {}
+      },
+      "content-collector": {
+        "enabled": true,
+        "config": {
+          "bitableAppToken": "TxJlbjD6kaxHmFsf9tYcsajhnRh",
+          "spaceId": "xxx"
+        }
+      }
+    }
+  }
+}
